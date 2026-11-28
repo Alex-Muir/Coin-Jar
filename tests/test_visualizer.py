@@ -20,6 +20,10 @@ def test_get_labels_with_empty_list(v):
     labels = v._get_labels([])
     assert labels == []
 
+def test_get_sizes_single_row(v):
+    data = [('Rent', '2026-05-02', 100.0, 'income', 'Test')] 
+    assert v._get_sizes(data) == [100.0]
+
 
 
 
