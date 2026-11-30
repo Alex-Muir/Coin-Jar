@@ -35,7 +35,7 @@ manager, or from source with a tarball from the official Python [website](https:
 If installing on Windows or Mac you can use the installer found on Python's website
 ([Windows](https://www.python.org/downloads/windows/), [Mac](https://www.python.org/downloads/macos/))
 
-### Matplotlib
+### Matplotlib, PySide6, and Pytest
 In the Coin-Jar folder there is a requirements.txt file. If pip is already installed you can simply type: 
 > pip install -r requirements.txt 
 
