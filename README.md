@@ -36,10 +36,16 @@ If installing on Windows or Mac you can use the installer found on Python's webs
 ([Windows](https://www.python.org/downloads/windows/), [Mac](https://www.python.org/downloads/macos/))
 
 ### Matplotlib, PySide6, and Pytest
-In the Coin-Jar folder there is a requirements.txt file. If pip is already installed you can simply type: 
-> pip install -r requirements.txt 
+For Linux, Windows, and Mac you may use Python's official tool for installing
+and using python packages, pip. With Python already installed check to see if pip
+is installed using:   
+> pip --version   
 
-from within the folder to install all dependencies. You may optionally create a virtual environment before installing using:
+If you get an error then pip needs to be installed. Instructions for installing 
+pip for different operating systems can be found [here](https://pip.pypa.io/en/stable/installation/)
+
+Before installing dependencies you may optionally create a virtual environment. This will prevent dependencies 
+from being installed system wide.
 > python -m venv name_of_venv
 
 You can then activate the environment on Windows using:
@@ -48,25 +54,14 @@ You can then activate the environment on Windows using:
 And on Linux or MacOS using:
 > source name_of_venv/bin/activate
 
-Using a virtual environment will not install the packages system wide. If pip is not installed or you would prefer to install the poackage in a different way, see below.
+In the Coin-Jar folder there is a requirements.txt file. From within the folder, if pip is already installed, you can simply type: 
+> pip install -r requirements.txt 
+
+If pip is not installed or you would prefer to install the package in a different way, see below.
 
 If installing Matplotlib on a linux system, it may be packaged by your distribution 
 and in its official repository for install. If this is the case you can simply 
-use your distributions pacakage manager.   
-
-For Linux, Windows, and Mac you may also use Python's official tool for installing
-and using python packages, pip. With Python already installed check to see if pip
-is installed using:   
-> pip --version   
-
-If you get an error then pip needs to be installed. Instructions for installing 
-pip for for different operating systems can be found [here](https://pip.pypa.io/en/stable/installation/)   
-
-Once pip is installed you are ready to install Matplotlib. Matplotlib can be installed
-by running:   
-> python -m pip install matplotlib   
-
-If encountering permission issues on Windows try opening the shell and administrator
+use your distributions pacakage manager.      
 
 ## Running Coin-Jar 
 Navigate to the src folder within the Coin-Jar folder. To run Coin Jar type:
