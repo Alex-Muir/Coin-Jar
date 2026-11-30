@@ -98,5 +98,8 @@ When there are numerous entries for income and expenses a line graph will be gen
 ![Screenshot of line graph](images/view_coin_jar.png)
 
 ## Running Tests
-Coin Jar uses Pytest for testing. To run test navigate into the Coin Jar directory and run `pytest`. The output will display "PASSED" or "FAILED".
+Coin Jar uses Pytest for testing. To install Pytest, from the root of the Coin_Jar folder type:
+> pip install -r requirements-dev.txt
+
+To run test navigate into the Coin Jar directory and run `pytest`. The output will display "PASSED" or "FAILED".
 ![Screenshot of testing output](images/testing.png)
