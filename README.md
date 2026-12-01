@@ -23,6 +23,7 @@ Currently Coin Jar can:
 ## Dependencies
 - Python 3.6+
 - Matplotlib
+- PySide6
 
 ## Installing Dependencies
 
@@ -35,7 +36,7 @@ manager, or from source with a tarball from the official Python [website](https:
 If installing on Windows or Mac you can use the installer found on Python's website
 ([Windows](https://www.python.org/downloads/windows/), [Mac](https://www.python.org/downloads/macos/))
 
-### Matplotlib, PySide6, and Pytest
+### Matplotlib and PySide6
 For Linux, Windows, and Mac you may use Python's official tool for installing
 and using python packages, pip. With Python already installed check to see if pip
 is installed using:   
