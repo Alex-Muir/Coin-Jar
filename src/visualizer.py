@@ -66,6 +66,6 @@ class Visualizer:
             ax.set_title("Coin Jar Total")
             plt.show()
         else:
-            print("There is not data")
+            print("\nNo data to display yet")
 
 
