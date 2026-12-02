@@ -9,6 +9,10 @@ class Visualizer:
         labels = self._get_labels(data)
         sizes = self._get_sizes(data)
 
+        if not sizes or sum(sizes) == 0:
+            print("\nNo data to display yet")
+            return
+
         # Show the pie chart
         fig, ax = plt.subplots()
         ax.pie(sizes, labels=labels, autopct='%1.1f%%')
