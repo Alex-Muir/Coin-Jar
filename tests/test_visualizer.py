@@ -25,10 +25,14 @@ def test_get_sizes_single_row(v):
     data = [('Rent', '2026-05-02', 100.0, 'income', 'Test')] 
     assert v._get_sizes(data) == [100.0]
 
-def test_pie_chart_with_empty_data(v, capsys):
+def test_pie_chart_with_empty_data(v):
     with patch('matplotlib.pyplot.show') as mock_show:
         v.pie_chart([])
     mock_show.assert_not_called()
+
+def test_output_of_pie_chart_with_empty_data(v, capsys):
+    v.pie_chart([])
+    assert "No data to display yet" in capsys.readouterr().out
 
 
 
