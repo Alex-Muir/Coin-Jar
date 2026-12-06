@@ -43,3 +43,9 @@ def test_output_of_pie_chart_with_all_zeros_for_sizes(v, capsys):
     v.pie_chart([('Rent', '2025-06-06', 0), ('Groceries', '2025-06-08', 0)])
     assert "No data to display yet" in capsys.readouterr().out
 
+def test_pie_chart_with_valid_data(v):
+    data = [('Rent', '2025-06-06', 100), ('Groceries', '2025-06-08', 20)]
+    with patch('matplotlib.pyplot.show') as mock_show:
+        v.pie_chart(data)
+    mock_show.assert_called_once()
+
