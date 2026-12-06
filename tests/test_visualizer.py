@@ -1,3 +1,4 @@
+from unittest.mock import patch
 import pytest
 from visualizer import Visualizer
 
@@ -23,6 +24,11 @@ def test_get_labels_with_empty_list(v):
 def test_get_sizes_single_row(v):
     data = [('Rent', '2026-05-02', 100.0, 'income', 'Test')] 
     assert v._get_sizes(data) == [100.0]
+
+def test_pie_chart_with_empty_data(v, capsys):
+    with patch('matplotlib.pyplot.show') as mock_show:
+        v.pie_chart([])
+    mock_show.assert_not_called()
 
 
 
