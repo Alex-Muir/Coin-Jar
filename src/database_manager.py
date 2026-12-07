@@ -9,7 +9,7 @@ import os
 
 class DatabaseManager:
     """A class to manage database interaction"""
-    
+
     def __init__(self, db_path="coinjar.db"):
         """Establishes the database connection for the class"""
         self.con = sqlite3.connect(db_path)
@@ -32,16 +32,16 @@ class DatabaseManager:
     def set_category_defaults(self):
         """Sets the default categories for tracking expenses and income"""
         defaults = [
-            ("Rent", "expense"), 
+            ("Rent", "expense"),
             ("Groceries", "expense"),
-            ("Eating Out", "expense"), 
-            ("Transportation", "expense"), 
-            ("Entertainment & Leisure", "expense"), 
-            ("Utilities", "expense"), 
-            ("Health & Wellness", "expense"), 
-            ("Miscellaneous Expense", "expense"), 
-            ("Salary", "income"), 
-            ("Pay Check", "income"), 
+            ("Eating Out", "expense"),
+            ("Transportation", "expense"),
+            ("Entertainment & Leisure", "expense"),
+            ("Utilities", "expense"),
+            ("Health & Wellness", "expense"),
+            ("Miscellaneous Expense", "expense"),
+            ("Salary", "income"),
+            ("Pay Check", "income"),
             ("Miscellaneous Income", "income")
         ]
 
@@ -51,12 +51,12 @@ class DatabaseManager:
             defaults
         )
 
-        self.con.commit()     
+        self.con.commit()
 
     def close(self):
         """Close the connection"""
         self.con.close()
-    
+
     def _validate_group(self, group):
         """Ensures that only valid table names are used in database statements"""
         if group not in self.valid_groups:
@@ -66,14 +66,14 @@ class DatabaseManager:
         """Returns the category ids for the relevant group"""
         self._validate_group(group)
         cur = self.con.cursor()
-        res = cur.execute(f"""
-            SELECT id, name FROM categories WHERE type = ?""", 
+        res = cur.execute("""
+            SELECT id, name FROM categories WHERE type = ?""",
                 (group,))
         data = res.fetchall()
         return data
 
     def insert_data(self, data, group):
-        """Insert income into income table""" 
+        """Insert income into income table"""
         self._validate_group(group)
         cur = self.con.cursor()
         if data[0] is None:
@@ -85,7 +85,7 @@ class DatabaseManager:
             cur.execute(f"""
                 INSERT INTO {group} (date, amount, category_id, description) VALUES
                     (?, ?, ?, ?)""", data)
-    
+
         self.con.commit()
 
     def select(self, group):
@@ -95,10 +95,10 @@ class DatabaseManager:
         self._validate_group(group)
         cur = self.con.cursor()
         res = cur.execute(f"""
-            SELECT name, date, amount, type, description 
+            SELECT name, date, amount, type, description
             FROM categories JOIN {group} ON {group}.category_id = categories.id
         """)
-        
+
         return res.fetchall()
 
     def display_for_delete(self, group):
@@ -182,5 +182,5 @@ class DatabaseManager:
         data["line_graph_data"] = line_graph_data
         data["high"] = high
         data["low"] = low
-        
+
         return data
