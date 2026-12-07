@@ -114,8 +114,8 @@ class DatabaseManager:
         """)
         id_set = set()
         for row in res.fetchall():
-            id = row[0]
-            id_set.add(id)
+            row_id = row[0]
+            id_set.add(row_id)
             print(row)
         return id_set
 
