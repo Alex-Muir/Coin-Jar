@@ -33,7 +33,7 @@ class CoinJar:
         while True:
             self.p.print_menu()
             selection = input("\nPlease make a selection: ").strip()
-            if selection == '1':                                           
+            if selection == '1':
                 # Enter Income data
                 valid_ids_names = self.dm.get_valid_category_ids_names(group="income")
                 data = self.g.get_input_data(valid_ids_names, group="income")
@@ -48,7 +48,7 @@ class CoinJar:
                 data = self.dm.select(group="income")
                 # self.p.print_select(data)
                 self.v.pie_chart(data)
-            elif selection  == '4':
+            elif selection == '4':
                 # View Expenses data
                 data = self.dm.select(group="expense")
                 # self.p.print_select(data)
@@ -72,6 +72,7 @@ class CoinJar:
                 sys.exit("\nGoodbye, and happy saving!")
             else:
                 print("\nPlease enter a valid selection")
+
 
 if __name__ == "__main__":
     cj = CoinJar()
