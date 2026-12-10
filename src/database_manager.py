@@ -19,7 +19,7 @@ class DatabaseManager:
         """Create tables for database"""
         schema_path = os.path.join(os.path.dirname(__file__), 'schema.sql')
         try:
-            with open(schema_path) as f:
+            with open(schema_path, encoding="utf-8") as f:
                 coinjar_schema = f.read()
         except FileNotFoundError:
             print("'schema.sql'does not exists.")
