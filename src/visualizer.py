@@ -60,7 +60,7 @@ class Visualizer:
             fig, ax = plt.subplots()
             ax.plot(x, y, marker="o")
             ax.set_ylim(low, high)
-            ax.set(xlabel="date", label="total")
+            ax.set(xlabel="date", ylabel="amount")
             ax.grid()
 
             ax.set_title("Coin Jar Total")
