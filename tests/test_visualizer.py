@@ -55,3 +55,10 @@ def test_line_graph_with_empty_line_graph_data(v, capsys):
     data = {"line_graph_data": {}}
     v.line_graph(data)
     assert "No data to display yet" in capsys.readouterr().out
+
+def test_if_show_is_called_for_line_graph_with_empty_line_graph_data(v):
+    data = {"line_graph_data": {}} 
+    with patch('matplotlib.pyplot.show') as mock_show:
+        v.line_graph(data)
+    mock_show.assert_not_called()
+        
