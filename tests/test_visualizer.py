@@ -51,3 +51,7 @@ def test_pie_chart_with_valid_data(v):
         v.pie_chart(data)
     mock_show.assert_called_once()
 
+def test_line_graph_with_empty_line_graph_data(v, capsys):
+    data = {"line_graph_data": {}}
+    v.line_graph(data)
+    assert "No data to display yet" in capsys.readouterr().out
