@@ -1,10 +1,10 @@
-import sqlite3
 import sys
 
 from database_manager import DatabaseManager
 from getters import Getter
 from printer import Printer
 from visualizer import Visualizer
+
 
 class CoinJar:
     """CoinJar class, responsible for running the program"""
