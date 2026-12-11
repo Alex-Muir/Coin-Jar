@@ -35,6 +35,7 @@ manager, or from source with a tarball from the official Python [website](https:
 
 If installing on Windows or Mac you can use the installer found on Python's website
 ([Windows](https://www.python.org/downloads/windows/), [Mac](https://www.python.org/downloads/macos/))
+When installing on Windows be sure to select the option to add Python to your path in the installer
 
 ### Matplotlib and PySide6
 For Linux, Windows, and Mac you may use Python's official tool for installing
@@ -54,6 +55,10 @@ You can then activate the environment on Windows using:
 
 And on Linux or MacOS using:
 > source name_of_venv/bin/activate
+
+Windows may complain that it is unable to run scripts. If that is the case you may need to 
+[change the execution policy](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-7.6).
+Open PowerShell as administrator and change your execution policy.
 
 In the Coin-Jar folder there is a requirements.txt file. From within the folder, if pip is already installed, you can simply type: 
 > pip install -r requirements.txt 
