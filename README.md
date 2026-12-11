@@ -57,7 +57,7 @@ And on Linux or MacOS using:
 > source name_of_venv/bin/activate
 
 Windows may complain that it is unable to run scripts. If that is the case you may need to 
-[change the execution policy](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-7.6).
+[change the execution policy](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-7.6) to create a virtual environment.
 Open PowerShell as administrator and change your execution policy.
 
 In the Coin-Jar folder there is a requirements.txt file. From within the folder, if pip is already installed, you can simply type: 
