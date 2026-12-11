@@ -34,7 +34,7 @@ manager, or from source with a tarball from the official Python [website](https:
 > python --version   
 
 If installing on Windows or Mac you can use the installer found on Python's website
-([Windows](https://www.python.org/downloads/windows/), [Mac](https://www.python.org/downloads/macos/))
+([Windows](https://www.python.org/downloads/windows/), [Mac](https://www.python.org/downloads/macos/)).
 When installing on Windows be sure to select the option to add Python to your path in the installer
 
 ### Matplotlib and PySide6
