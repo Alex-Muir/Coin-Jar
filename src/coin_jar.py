@@ -1,3 +1,9 @@
+"""coin_jar.py
+This is where Coin Jar runs. It is responsible initializng all necessary classes,
+greeting the user, creating the initial table, setting income and expense category
+defaultsselection
+"""
+
 import sys
 
 from database_manager import DatabaseManager
