@@ -19,7 +19,7 @@ class Getter:
 
     def _get_date(self):
         """Get the date for income or expenses"""
-        
+
         self.p.print_date_format_requirement()
         pattern = r"^\d{4}-\d{2}-\d{2}$"
 
@@ -83,7 +83,7 @@ class Getter:
                     print("\nPlease enter a valid number")
                     continue
                 return category_id
-    
+
     def _get_description(self):
         """Get an optional description for the income or expense"""
         description = input("\nEnter a description (you can leave this blank): ").strip()
@@ -107,14 +107,16 @@ class Getter:
         if id_set:
             while True:
                 try:
-                    selection = int(input("\nEnter the id of the row you'd like to delete: ").strip())
+                    selection = int(
+                        input("\nEnter the id of the row you'd like to delete: ").strip()
+                    )
                 except ValueError:
                     print("\nPlease ensure your selection is an integer")
                 else:
                     if selection not in id_set:
-                        print("\nPlease ensure your selection is listed in the output " 
+                        print("\nPlease ensure your selection is listed in the output "
                               "of possible rows to be deleted")
                         continue
-                    return selection    
+                    return selection
         else:
-            print("\nNothing to delete")            
+            print("\nNothing to delete")
