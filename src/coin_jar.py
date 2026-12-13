@@ -63,12 +63,14 @@ class CoinJar:
                 # Delete income
                 id_set = self.dm.display_for_delete(group="income")
                 delete_id = self.g.get_delete_selection(id_set)
-                self.dm.delete(delete_id, group="income")
+                if delete_id is not None:
+                    self.dm.delete(delete_id, group="income")
             elif selection == '6':
                 # Delete expenses
                 id_set = self.dm.display_for_delete(group="expense")
                 delete_id = self.g.get_delete_selection(id_set)
-                self.dm.delete(delete_id, group="expense")
+                if delete_id is not None:
+                    self.dm.delete(delete_id, group="expense")
             elif selection == '7':
                 print(f"\nTotal in Coin Jar: {self.dm.get_total_savings()}\n")
                 data = self.dm.get_line_data()

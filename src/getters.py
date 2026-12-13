@@ -118,5 +118,6 @@ class Getter:
                               "of possible rows to be deleted")
                         continue
                     return selection
-        else:
-            print("\nNothing to delete")
+
+        print("\nNothing to delete")
+        return None
