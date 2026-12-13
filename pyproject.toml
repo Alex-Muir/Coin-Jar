@@ -4,3 +4,6 @@ addopts = "-ra -v"
 pythonpath = ["src"]
 testpaths = ["tests"]
 
+[tool.pylint.main]
+source-roots = ["src"]
+init-hook = 'import sys; sys.path.append("src")'
