@@ -6,23 +6,27 @@ may return data to be used for validation in functions defined in other modules.
 
 import sqlite3
 import os
+                                     
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DB_PATH = os.path.join(BASE_DIR, "coinjar.db")
+SCHEMA_PATH = os.path.join(BASE_DIR, "schema.sql")
+
 
 class DatabaseManager:
     """A class to manage database interaction"""
 
-    def __init__(self, db_path="coinjar.db"):
+    def __init__(self, db_path=DB_PATH):
         """Establishes the database connection for the class"""
         self.con = sqlite3.connect(db_path)
         self.valid_groups = ("income", "expense")
 
     def create_table(self):
         """Create tables for database"""
-        schema_path = os.path.join(os.path.dirname(__file__), 'schema.sql')
         try:
-            with open(schema_path, encoding="utf-8") as f:
+            with open(SCHEMA_PATH, encoding="utf-8") as f:
                 coinjar_schema = f.read()
         except FileNotFoundError:
-            print("'schema.sql'does not exists.")
+            print("'schema.sql' does not exist.")
         else:
             cur = self.con.cursor()
             self.con.execute("PRAGMA foreign_keys = ON;")
