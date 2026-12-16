@@ -27,19 +27,19 @@ class Getter:
             date_str = input("\nEnter the date: ").strip()
             if not date_str:
                 return None
-            else:
-                if re.fullmatch(pattern, date_str):
-                    try:
-                        date_obj = datetime.strptime(date_str, "%Y-%m-%d").date()
-                    except ValueError:
-                        print("\nThe date entered is not valid")
-                    else:
-                        break
+
+            if re.fullmatch(pattern, date_str):
+                try:
+                    date_obj = datetime.strptime(date_str, "%Y-%m-%d").date()
+                except ValueError:
+                    print("\nThe date entered is not valid")
                 else:
-                    print("\nThe date format is incorrect.")
-                    print("Please add any 0s to fulfill the 'yyyy-mm-dd' requirement")
-                    print("Ex: 1991-02-20")
-                    continue
+                    break
+            else:
+                print("\nThe date format is incorrect.")
+                print("Please add any 0s to fulfill the 'yyyy-mm-dd' requirement")
+                print("Ex: 1991-02-20")
+                continue
 
         return date_obj.isoformat()
 
