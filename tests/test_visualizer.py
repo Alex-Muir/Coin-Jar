@@ -1,4 +1,4 @@
-from unittest.mock import patch
+from unittest.mock import patch, MagicMock
 import pytest
 from visualizer import Visualizer
 
@@ -61,4 +61,22 @@ def test_if_show_is_called_for_line_graph_with_empty_line_graph_data(v):
     with patch('matplotlib.pyplot.show') as mock_show:
         v.line_graph(data)
     mock_show.assert_not_called()
-        
+
+def test_line_graph_with_valid_data(v):
+    data = {
+        "line_graph_data":{"2026-12-13": 50, "2026-12-15": 35, "2026-12-18": 100}, 
+        "high": 100, 
+        "low": 35,
+    }
+
+    mock_ax = MagicMock()
+    with patch('visualizer.plt') as mock_plt:
+        mock_plt.subplots.return_value = (MagicMock(), mock_ax)
+        v.line_graph(data)
+    mock_ax.plot.assert_called_once_with(
+        ["2026-12-13", "2026-12-15", "2026-12-18"], 
+        [50, 35, 100], 
+        marker="o"
+    )
+    mock_ax.set_ylim.assert_called_once_with(25, 110)
+    mock_plt.show.assert_called_once()
