@@ -93,6 +93,10 @@ class Getter:
         return None
 
     def get_input_data(self, valid_ids_names, group):
+        """
+        Calls helper functions to get all input data required from the user for an 
+        income or expense entry into the database
+        """
         date = self._get_date()
         amount = self._get_amount()
         category_id = self._get_category_id(valid_ids_names, group)
