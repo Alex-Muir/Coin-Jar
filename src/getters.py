@@ -4,11 +4,12 @@ data from the user. Functions defined here should be longer than one line, and
 can also perform input validation if required.
 """
 
-import re
+from datetime import datetime
 from decimal import Decimal, ROUND_DOWN, InvalidOperation
+import re
 
 from printer import Printer
-from datetime import datetime
+
 
 class Getter:
     """A class for getting"""
