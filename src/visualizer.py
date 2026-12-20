@@ -1,4 +1,11 @@
+"""visualizer.py
+This module contains the Visualizer class. The purpose of the class is to generate any
+data necessary to label any visualizations and draw them on the screen. The Visualizer 
+class does not access the database directly.
+"""
+
 import matplotlib.pyplot as plt
+
 
 class Visualizer:
     """A class for making visualizations of data"""
