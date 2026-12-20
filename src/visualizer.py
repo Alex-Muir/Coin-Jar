@@ -67,5 +67,3 @@ class Visualizer:
             plt.show()
         else:
             print("\nNo data to display yet")
-
-
