@@ -8,7 +8,7 @@ class Printer:
 
     def print_menu(self):
         """Print the menu to display potential selections"""                        
-        print("""                                                                   
+        print("""
         1) Enter Income                                                             
         2) Enter expenses                                                           
         3) View Income                                                              
