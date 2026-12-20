@@ -1,3 +1,9 @@
+"""printer.py
+This module contains methods for printing greetings, menus, format requirements, and 
+income and expense categories. Simple one liners will not be found in this module
+"""
+
+
 class Printer:
     """A class for printing long bitd of text"""
 
