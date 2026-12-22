@@ -71,7 +71,7 @@ def test_line_graph_with_valid_data(v):
 
     mock_ax = MagicMock()
     with patch('visualizer.plt') as mock_plt:
-        mock_plt.subplots.return_value = (MagicMock(), mock_ax)
+        mock_plt.subplot.return_value = (mock_ax)
         v.line_graph(data)
     mock_ax.plot.assert_called_once_with(
         ["2026-12-13", "2026-12-15", "2026-12-18"], 
