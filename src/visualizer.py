@@ -43,15 +43,15 @@ class Visualizer:
         sizes = []
         seen = set()
         for item in data:
-            sum = 0
+            category_sum = 0
             name = item[0]
             if name in seen:
                 continue
             for item in data:
                 if name in item and name not in seen:
-                    sum += item[2]
+                    category_sum += item[2]
             seen.add(name)
-            sizes.append(sum)
+            sizes.append(category_sum)
 
         return sizes
 
