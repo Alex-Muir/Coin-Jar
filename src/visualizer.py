@@ -21,7 +21,7 @@ class Visualizer:
             return
 
         # Show the pie chart
-        fig, ax = plt.subplots()
+        ax = plt.subplot()
         ax.pie(sizes, labels=labels, autopct='%1.1f%%')
         plt.show()
 
@@ -64,7 +64,7 @@ class Visualizer:
             low = data["low"] - 10
             high = data["high"] + 10
 
-            fig, ax = plt.subplots()
+            ax = plt.subplot()
             ax.plot(x, y, marker="o")
             ax.set_ylim(low, high)
             ax.set(xlabel="date", ylabel="amount")
