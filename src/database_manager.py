@@ -4,8 +4,8 @@ required it should be done outside of this module. Some functions in this file
 may return data to be used for validation in functions defined in other modules.
 """
 
-import sqlite3
 import os
+import sqlite3
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE_DIR, "coinjar.db")
