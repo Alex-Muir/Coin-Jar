@@ -27,3 +27,19 @@ def test_user_selection_add(cj, choice, group):
         ("2024-02-09", 19.99, 9, "Paycheck"),
         group=group
     )
+
+@pytest.mark.parametrize("choice, group", [("3", "income"), ("4", "expense")])
+def test_user_selection_view(cj, choice, group):
+    cj.dm.get_total_savings = MagicMock(return_value=0)
+    cj.dm.select = MagicMock(
+        return_value=[(1, "Paycheck", "2024-03-09", 19.99, group, "Test")]
+    )
+    cj.v.pie_chart = MagicMock()
+
+    with patch('builtins.input', side_effect=[choice, '0']), pytest.raises(SystemExit):
+        cj._user_selection()
+
+    cj.dm.select.assert_called_once_with(group=group)
+    cj.v.pie_chart.assert_called_once_with(
+        [(1, "Paycheck", "2024-03-09", 19.99, group, "Test")]
+    )
