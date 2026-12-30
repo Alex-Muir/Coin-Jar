@@ -43,3 +43,18 @@ def test_user_selection_view(cj, choice, group):
     cj.v.pie_chart.assert_called_once_with(
         [(1, "Paycheck", "2024-03-09", 19.99, group, "Test")]
     )
+
+@pytest.mark.parametrize("choice, group", [("5", "income"), ("6", "expense")])
+def test_user_selection_delete(cj, choice, group):
+    cj.dm.get_total_savings = MagicMock(return_value=0)
+    cj.dm.display_for_delete = MagicMock(return_value={1, 2, 3})
+    cj.g.get_delete_selection = MagicMock(return_value=2)
+    cj.dm.delete = MagicMock()
+
+    with patch('builtins.input', side_effect=[choice, "0"]), pytest.raises(SystemExit):
+        cj._user_selection()
+
+    cj.dm.display_for_delete.assert_called_once_with(group=group)
+    cj.g.get_delete_selection.assert_called_once_with({1, 2, 3})
+    cj.dm.delete.assert_called_once_with(2, group=group)
+
