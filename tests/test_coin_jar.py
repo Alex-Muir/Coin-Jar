@@ -58,3 +58,19 @@ def test_user_selection_delete(cj, choice, group):
     cj.g.get_delete_selection.assert_called_once_with({1, 2, 3})
     cj.dm.delete.assert_called_once_with(2, group=group)
 
+def test_user_selection_show_coin_jar(cj, capsys):
+    data = {
+        "line_graph_data": {"2024-09-02": 50, "2024-09-05": 85},
+        "high": 85,
+        "low": 50
+    }               
+    cj.dm.get_total_savings = MagicMock(return_value=0)
+    cj.dm.get_line_data = MagicMock(return_value=data)
+    cj.v.line_graph = MagicMock()
+
+    with patch('builtins.input', side_effect=["7", "0"]), pytest.raises(SystemExit):
+        cj._user_selection()
+
+    assert "Total in Coin Jar: 0" in capsys.readouterr().out
+    cj.dm.get_line_data.assert_called_once()
+    cj.v.line_graph.assert_called_once_with(data)
