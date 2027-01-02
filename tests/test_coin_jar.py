@@ -58,6 +58,14 @@ def test_user_selection_exit(cj):
 
     assert "Goodbye, and happy saving!" in excinfo.value.code
 
+def test_user_selection_invalid_input(cj, capsys):
+    cj.dm.get_total_savings = MagicMock(return_value=0)
+
+    with patch('builtins.input', side_effect=["9", "0"]), pytest.raises(SystemExit):
+        cj._user_selection()
+
+    assert "Please enter a valid selection" in capsys.readouterr().out
+
 @pytest.mark.parametrize("group", ["income", "expense"])
 def test_add(cj, group):
     cj.dm.get_valid_category_ids_names = MagicMock(return_value=[(9, "Paycheck")])
