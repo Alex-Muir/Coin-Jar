@@ -21,6 +21,14 @@ def test_user_selection_add(cj, choice, group):
 
     cj._add.assert_called_once_with(group)
 
+def test_user_selection_coin_jar_total_prints(cj, capsys):
+    cj.dm.get_total_savings = MagicMock(return_value=0)
+
+    with patch('builtins.input', side_effect=["0"]), pytest.raises(SystemExit):
+        cj._user_selection()
+
+    assert "Total in Coin Jar: 0" in capsys.readouterr().out
+
 @pytest.mark.parametrize("choice, group", [("3", "income"), ("4", "expense")])
 def test_user_selection_view(cj, choice, group):
     cj.dm.get_total_savings = MagicMock(return_value=0)
