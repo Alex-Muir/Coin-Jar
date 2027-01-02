@@ -74,3 +74,11 @@ def test_user_selection_show_coin_jar(cj, capsys):
     assert "Total in Coin Jar: 0" in capsys.readouterr().out
     cj.dm.get_line_data.assert_called_once()
     cj.v.line_graph.assert_called_once_with(data)
+
+def test_user_selection_exit(cj):
+    cj.dm.get_total_savings = MagicMock(return_value=0)
+    cj.dm.close = MagicMock()
+    with patch('builtins.input', side_effect=["0"]), pytest.raises(SystemExit) as execinfo:
+        cj._user_selection()
+
+    assert "Goodbye, and happy saving!" in execinfo.value.code
