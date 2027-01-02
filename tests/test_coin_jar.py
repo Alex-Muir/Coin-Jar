@@ -78,7 +78,7 @@ def test_user_selection_show_coin_jar(cj, capsys):
 def test_user_selection_exit(cj):
     cj.dm.get_total_savings = MagicMock(return_value=0)
     cj.dm.close = MagicMock()
-    with patch('builtins.input', side_effect=["0"]), pytest.raises(SystemExit) as execinfo:
+    with patch('builtins.input', side_effect=["0"]), pytest.raises(SystemExit) as excinfo:
         cj._user_selection()
 
-    assert "Goodbye, and happy saving!" in execinfo.value.code
+    assert "Goodbye, and happy saving!" in excinfo.value.code
